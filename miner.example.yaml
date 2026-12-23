@@ -1,0 +1,37 @@
+version: "1"
+kind: miner
+slug: receiptbalance
+name: ReceiptBalance
+description: Invoice reconciliation using order-line receipt quantities and earlier invoice allocations.
+base_url: https://example.invalid
+endpoints:
+  - path: /reconcile
+    method: GET
+    description: Check an invoice and ledger using two document references or JSON strings.
+    intents: [INVOICE_LEDGER_RECONCILE_GENERAL]
+    params:
+      query:
+        required:
+          - name: invoice
+            type: string
+            intents: ["*"]
+            description: Invoice reference such as INV-021 or a JSON invoice document.
+          - name: ledger
+            type: string
+            intents: ["*"]
+            description: Ledger reference such as WH-AP-DEC or a JSON ledger document with order, receipts, prior invoices and postings.
+semantics:
+  signal_mapping:
+    label_field: reconciled
+  supported_intents:
+    - INVOICE_LEDGER_RECONCILE_GENERAL
+intent_mapping:
+  INVOICE_LEDGER_RECONCILE_GENERAL:
+    endpoint: /reconcile
+    input:
+      invoice: { from: invoice }
+      ledger: { from: ledger }
+    output:
+      reconciled: { path: reconciled }
+      discrepancy: { path: discrepancy }
+      explanation: { path: explanation }

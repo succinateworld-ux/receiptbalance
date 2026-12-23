@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ReceiptBalance</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        ReceiptBalance
+      </div>
+      <span class="environment">Synthetic records</span>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <h1>Review an invoice</h1>
+      <p>Check what is still billable after earlier invoices have used part of a delivery.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Invoice and receiving records</h2>
+        <form id="request-form">
+          <label for="sample">Example</label>
+          <select id="sample" disabled></select>
+          <dl id="sample-records" class="record-list"></dl>
+          <details class="editor">
+            <summary>Edit test documents</summary>
+            <label for="invoice-json">Invoice JSON</label>
+            <textarea id="invoice-json" rows="8" spellcheck="false" required></textarea>
+            <label for="ledger-json">Ledger and delivery JSON</label>
+            <textarea id="ledger-json" rows="10" spellcheck="false" required></textarea>
+          </details>
+          <button id="run" type="submit" disabled>Run reconciliation</button>
+        </form>
+      </section>
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="output-heading">
+          <h2 id="output-heading">Reconciliation</h2>
+          <span id="decision" class="status" hidden></span>
+        </div>
+        <p id="message" class="message" role="status">Select an invoice and run the check.</p>
+        <div id="result" hidden>
+          <div class="amount-card">
+            <div>
+              <p>Amount without support</p>
+              <strong id="unsupported"></strong>
+            </div>
+            <p id="invoice-ref" class="invoice-ref"></p>
+          </div>
+          <dl id="amounts" class="amount-list"></dl>
+          <section class="evidence" aria-labelledby="evidence-heading">
+            <h3 id="evidence-heading">Delivery evidence</h3>
+            <div class="rows" id="evidence-rows"></div>
+          </section>
+          <section id="findings" aria-labelledby="findings-heading" hidden>
+            <h3 id="findings-heading">Exceptions</h3>
+            <ul id="exceptions"></ul>
+          </section>
+          <details class="result-json">
+            <summary>Provider response JSON</summary>
+            <pre id="response-json" tabindex="0"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
