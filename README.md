@@ -38,3 +38,20 @@ The service checks the completeness and arithmetic of the supplied records. Its 
 - [Telegraph MCP setup](https://anjoman.ai/docs/using/mcp-server)
 
 The sample manifest needs a reachable HTTPS provider URL before Telegraph registration. The local replay tests the request and response contract against synthetic evidence. Hosted availability, node approval and a mission-related Sepolia MCP request and receipt are pending. The demo outline is in [DEMO.md](DEMO.md) and the event research is in [RECON.md](RECON.md).
+
+## Interface assets
+
+The layout takes inspiration from [Outcrowd’s Flashquad promo page](https://dribbble.com/shots/26869869-Promo-Landing-Page). The built-in image generator created the original [receiving still life](public/receiving-still-life.jpg). The Manrope typeface is distributed under its [SIL Open Font License](public/manrope-OFL.txt).
+
+<details>
+<summary>Artwork prompt</summary>
+
+```text
+Use case: product-mockup.
+Asset type: original photoreal 3D still life for the right side of a premium dark invoice reconciliation website.
+Subject: two large ivory paper audit documents and one shorter burnt-orange receipt, suspended in a compact tilted stack above a graphite packing desk. Distinctive perforated paper edges, subtle embossed line patterns, a little barcode-shaped geometry, tactile fibers, a graphite document clip and a brushed-metal corner catch the light. All the paper markings are abstract and unreadable.
+Composition: landscape 3:2, strong close-up hero object centered slightly right, with the stack fully in frame. It should read instantly as shipping and accounting paperwork. Natural real materials and deliberate studio staging. The backdrop is deep near-black charcoal, with a soft moss-green cast to the upper left of the object, a burnt-orange side light to the lower right, and dark edges for blending into a website. Controlled shadows, minimal props, restrained grain.
+Constraints: create only the original art, with no UI, no numbers, no words, no logos, no watermark, no device mockup and no borrowed graphics.
+```
+
+</details>

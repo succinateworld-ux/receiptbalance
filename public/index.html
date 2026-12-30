@@ -3,73 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>ReceiptBalance</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Match invoices with purchase orders, receipts and prior invoices to find charges that need review.">
+  <meta name="theme-color" content="#10120f">
+  <title>ReceiptBalance · Invoice reconciliation</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.mjs"></script>
 </head>
-<body>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        ReceiptBalance
-      </div>
-      <span class="environment">Synthetic records</span>
-    </div>
+<body id="top">
+  <header class="site-header frame">
+    <a class="brand" href="#top" aria-label="ReceiptBalance home">
+      <span class="brand-icon" aria-hidden="true"></span>
+      ReceiptBalance
+    </a>
+    <a class="nav-action" href="#workspace">
+      Workbench <span class="arrow arrow-down" aria-hidden="true"></span>
+    </a>
   </header>
+
   <main>
-    <header class="intro">
-      <h1>Review an invoice</h1>
-      <p>Check what is still billable after earlier invoices have used part of a delivery.</p>
-    </header>
-    <div class="workspace">
-      <section class="panel input-panel" aria-labelledby="input-heading">
-        <h2 id="input-heading">Invoice and receiving records</h2>
-        <form id="request-form">
-          <label for="sample">Example</label>
-          <select id="sample" disabled></select>
-          <dl id="sample-records" class="record-list"></dl>
-          <details class="editor">
-            <summary>Edit test documents</summary>
-            <label for="invoice-json">Invoice JSON</label>
-            <textarea id="invoice-json" rows="8" spellcheck="false" required></textarea>
-            <label for="ledger-json">Ledger and delivery JSON</label>
-            <textarea id="ledger-json" rows="10" spellcheck="false" required></textarea>
-          </details>
-          <button id="run" type="submit" disabled>Run reconciliation</button>
-        </form>
-      </section>
-      <section class="panel output-panel" aria-labelledby="output-heading">
-        <div class="output-heading">
-          <h2 id="output-heading">Reconciliation</h2>
-          <span id="decision" class="status" hidden></span>
+    <section class="hero frame" aria-labelledby="hero-heading">
+      <div class="hero-art" aria-hidden="true">
+        <img src="/receiving-still-life.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow hero-category">Accounts payable</p>
+        <h1 id="hero-heading">Catch the<br><span>invoice gap.</span></h1>
+        <p class="hero-lead">Compare invoices with purchase orders, receipts and earlier bills. See exactly what needs review.</p>
+        <button class="button button-primary" id="run-example" type="button" disabled>
+          <span>Run invoice demo</span><span class="arrow arrow-forward" aria-hidden="true"></span>
+        </button>
+      </div>
+      <aside class="hero-finding" aria-label="Sample finding">
+        <div class="hero-finding-head">
+          <span class="finding-flag">Sample finding</span>
+          <span class="mono muted">INV-021</span>
         </div>
-        <p id="message" class="message" role="status">Select an invoice and run the check.</p>
-        <div id="result" hidden>
-          <div class="amount-card">
-            <div>
-              <p>Amount without support</p>
-              <strong id="unsupported"></strong>
+        <div class="hero-amount">$200<span>.00</span></div>
+        <p>Unsupported by delivery records</p>
+        <div class="hero-finding-total">
+          <span>Ledger difference</span>
+          <strong>$0.00</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workbench frame" id="workspace" aria-labelledby="workspace-heading">
+      <div class="workbench-head">
+        <div>
+          <h2 id="workspace-heading" tabindex="-1">Review an invoice</h2>
+          <p>Run a sample or edit the source documents.</p>
+        </div>
+        <span class="data-label">Synthetic demo data</span>
+      </div>
+
+      <div class="workbench-grid">
+        <section class="panel input-panel" aria-labelledby="input-heading">
+          <h3 id="input-heading">Invoice records</h3>
+          <form id="request-form">
+            <label for="sample">Test scenario</label>
+            <div class="select-wrap">
+              <select id="sample" disabled>
+                <option value="">Loading samples</option>
+              </select>
             </div>
-            <p id="invoice-ref" class="invoice-ref"></p>
+
+            <div class="records">
+              <h4>Sample source records</h4>
+              <dl id="sample-records" class="record-list"></dl>
+            </div>
+
+            <details class="editor">
+              <summary>Edit test documents</summary>
+              <div class="editor-body">
+                <label for="invoice-json">Invoice JSON</label>
+                <textarea id="invoice-json" rows="8" spellcheck="false"></textarea>
+                <label for="ledger-json">Ledger and delivery JSON</label>
+                <textarea id="ledger-json" rows="10" spellcheck="false"></textarea>
+              </div>
+            </details>
+            <button class="button button-primary run-button" id="run" type="submit" disabled>
+              <span id="run-label">Run reconciliation</span><span class="arrow arrow-forward" aria-hidden="true"></span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel output-panel" id="reconciliation" aria-labelledby="output-heading">
+          <div class="output-heading">
+            <h3 id="output-heading">Reconciliation result</h3>
+            <span id="decision" class="status" hidden></span>
           </div>
-          <dl id="amounts" class="amount-list"></dl>
-          <section class="evidence" aria-labelledby="evidence-heading">
-            <h3 id="evidence-heading">Delivery evidence</h3>
-            <div class="rows" id="evidence-rows"></div>
-          </section>
-          <section id="findings" aria-labelledby="findings-heading" hidden>
-            <h3 id="findings-heading">Exceptions</h3>
-            <ul id="exceptions"></ul>
-          </section>
-          <details class="result-json">
-            <summary>Provider response JSON</summary>
-            <pre id="response-json" tabindex="0"></pre>
-          </details>
-        </div>
-      </section>
-    </div>
+          <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+          <div id="placeholder" class="placeholder">
+            <span class="placeholder-icon" aria-hidden="true"></span>
+            <p id="message">Choose an invoice and run the check.</p>
+          </div>
+          <div id="result" hidden>
+            <div class="amount-card">
+              <div>
+                <p>Unsupported amount</p>
+                <strong id="unsupported"></strong>
+              </div>
+              <span id="invoice-ref" class="invoice-ref mono"></span>
+            </div>
+            <dl id="amounts" class="amount-list"></dl>
+
+            <section class="evidence" aria-labelledby="evidence-heading">
+              <h4 id="evidence-heading">Delivery evidence by order line</h4>
+              <div class="rows" id="evidence-rows"></div>
+            </section>
+
+            <section id="findings" class="findings" aria-labelledby="findings-heading" hidden>
+              <h4 id="findings-heading">Exceptions to review</h4>
+              <ul id="exceptions"></ul>
+            </section>
+            <details class="result-json">
+              <summary>Provider response JSON</summary>
+              <pre id="response-json" tabindex="0"></pre>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
   </main>
 </body>
 </html>
