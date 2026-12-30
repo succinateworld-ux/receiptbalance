@@ -1,3 +1,5 @@
+import { revealAmount } from "./motion.mjs";
+
 const byId = (id) => document.getElementById(id);
 const sample = byId("sample");
 const form = byId("request-form");
@@ -98,12 +100,13 @@ function showLine(line, currency) {
 }
 
 function showResult(output) {
-  const money = (amount) => moneyText(amount, output.currency);
+  const formatter = new Intl.NumberFormat("en-US", { style: "currency", currency: output.currency });
+  const money = (amount) => formatter.format(amount / 100);
   const verdict = output.reconciled ? "Matched" : "Review required";
   result.dataset.decision = output.decision;
   decision.dataset.decision = output.decision;
   decision.textContent = verdict;
-  byId("unsupported").textContent = money(output.unsupportedMinor);
+  revealAmount(byId("unsupported"), output.unsupportedMinor, money);
   byId("invoice-ref").textContent = output.invoiceId;
   byId("amounts").replaceChildren(
     pair("Invoiced", money(output.invoicedMinor)),
@@ -124,7 +127,12 @@ function showResult(output) {
   result.hidden = false;
   announcement.textContent = verdict + ". " + money(output.unsupportedMinor) + " unsupported.";
   if (window.matchMedia("(max-width: 740px)").matches) {
-    document.getElementById("reconciliation").scrollIntoView({ block: "start" });
+    const editorMotion = invoiceEditor.closest("details").getAnimations({ subtree: true });
+    Promise.allSettled(editorMotion.map((animation) => animation.finished)).then(() => {
+      requestAnimationFrame(() => {
+        if (!result.hidden) byId("reconciliation").scrollIntoView({ block: "start" });
+      });
+    });
   }
 }
 

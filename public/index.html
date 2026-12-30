@@ -8,17 +8,24 @@
   <meta name="theme-color" content="#10120f">
   <title>ReceiptBalance · Invoice reconciliation</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/motion.css">
   <script type="module" src="/app.mjs"></script>
 </head>
 <body id="top">
+  <div class="page-progress" aria-hidden="true"></div>
   <header class="site-header frame">
     <a class="brand" href="#top" aria-label="ReceiptBalance home">
       <span class="brand-icon" aria-hidden="true"></span>
       ReceiptBalance
     </a>
-    <a class="nav-action" href="#workspace">
-      Workbench <span class="arrow arrow-down" aria-hidden="true"></span>
-    </a>
+    <div class="header-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Motion effects" hidden>
+        <span class="motion-icon" aria-hidden="true"></span>
+      </button>
+      <a class="nav-action" href="#workspace">
+        Workbench <span class="arrow arrow-down" aria-hidden="true"></span>
+      </a>
+    </div>
   </header>
 
   <main>
@@ -28,11 +35,16 @@
       </div>
       <div class="hero-copy">
         <p class="eyebrow hero-category">Accounts payable</p>
-        <h1 id="hero-heading">Catch the<br><span>invoice gap.</span></h1>
+        <h1 id="hero-heading">
+          <span class="title-line"><span>Catch the</span></span>
+          <span class="title-line title-accent"><span>invoice gap.</span></span>
+        </h1>
         <p class="hero-lead">Compare invoices with purchase orders, receipts and earlier bills. See exactly what needs review.</p>
-        <button class="button button-primary" id="run-example" type="button" disabled>
-          <span>Run invoice demo</span><span class="arrow arrow-forward" aria-hidden="true"></span>
-        </button>
+        <div class="hero-demo-action">
+          <button class="button button-primary" id="run-example" type="button" disabled>
+            <span>Run invoice demo</span><span class="arrow arrow-forward" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
       <aside class="hero-finding" aria-label="Sample finding">
         <div class="hero-finding-head">
@@ -49,7 +61,7 @@
     </section>
 
     <section class="workbench frame" id="workspace" aria-labelledby="workspace-heading">
-      <div class="workbench-head">
+      <div class="workbench-head" data-reveal>
         <div>
           <h2 id="workspace-heading" tabindex="-1">Review an invoice</h2>
           <p>Run a sample or edit the source documents.</p>
@@ -58,7 +70,7 @@
       </div>
 
       <div class="workbench-grid">
-        <section class="panel input-panel" aria-labelledby="input-heading">
+        <section class="panel input-panel" data-reveal aria-labelledby="input-heading">
           <h3 id="input-heading">Invoice records</h3>
           <form id="request-form">
             <label for="sample">Test scenario</label>
@@ -88,7 +100,7 @@
           </form>
         </section>
 
-        <section class="panel output-panel" id="reconciliation" aria-labelledby="output-heading">
+        <section class="panel output-panel" data-reveal id="reconciliation" aria-labelledby="output-heading">
           <div class="output-heading">
             <h3 id="output-heading">Reconciliation result</h3>
             <span id="decision" class="status" hidden></span>
