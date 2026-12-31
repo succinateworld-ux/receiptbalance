@@ -41,6 +41,23 @@ The sample manifest needs a reachable HTTPS provider URL before Telegraph regist
 
 ## Interface assets
 
+The built-in ImageGen tool created the original [receipt detective](public/receipt-detective.webp) for the cartoon interface. The hero and workbench use [Bricolage Grotesque](public/bricolage-OFL.txt) and [Manrope](public/manrope-OFL.txt) under their SIL Open Font Licenses.
+
+<details>
+<summary>Receipt detective image prompt</summary>
+
+```text
+Use case: illustration-story.
+Asset type: original mascot for a playful Web3-style invoice reconciliation landing page, delivered as a transparent cutout.
+Create one upbeat anthropomorphic paper receipt detective in a confident striding pose, looking toward the viewer. The mascot's body is a slightly curling cream receipt with a zigzag tear edge, a couple of short printed lines, and expressive ink eyes. One white-gloved hand holds a large purple magnifying glass up near its cheek. The other gestures toward a small tangerine shipping carton by its lilac high-top sneakers. The receipt and the carton should be recognizable in silhouette at thumbnail size.
+Style: hand-inked editorial cartoon sticker, thick near-black aubergine contour, thinner interior marks, flat ivory, violet, tangerine and small acid-lime accents, with a few intentional halftone dots. Crisp shapes, an energetic diagonal pose, compact composition, and plenty of room around the outer contour. Show the full character and the shipping carton. Main character fills about 82% of a square frame.
+Constraints: genuine transparent background, no lettering, no numbers, no brand logos, no watermark, no backdrop, no gradients or photorealistic textures.
+```
+
+</details>
+
+### Earlier hero treatment
+
 The layout takes inspiration from [Outcrowd’s Flashquad promo page](https://dribbble.com/shots/26869869-Promo-Landing-Page). The built-in image generator created the original [receiving still life](public/receiving-still-life.jpg). The Manrope typeface is distributed under its [SIL Open Font License](public/manrope-OFL.txt).
 
 <details>
