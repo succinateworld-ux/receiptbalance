@@ -4,11 +4,13 @@ ReceiptBalance reconciles an invoice against the purchase order, goods receipts,
 
 In the included synthetic case, the invoice and posting both show $1,000. The warehouse received 64 cases and a prior invoice allocated 32. The next invoice bills 40 cases at $25 each. The evidence supports 32 of those cases and flags $200 for review. The 32-case control invoice clears.
 
+[Live app](https://receiptbalance.whimsicalcornbread2.chatgpt.site) · [GitHub source](https://github.com/succinateworld-ux/receiptbalance) · [Miner manifest](https://receiptbalance.whimsicalcornbread2.chatgpt.site/miner.yaml)
+
 ![ReceiptBalance showing the $200 unsupported amount, the zero ledger difference, and the delivery evidence](docs/receiptbalance-reconciliation.jpg)
 
 ## Run it
 
-Use Node.js 24 or later. The app has no package dependencies.
+Use Node.js 24 or later. The published Worker build uses esbuild as a development dependency.
 
 ```powershell
 npm.cmd start
@@ -49,7 +51,11 @@ flowchart LR
 - [Miner YAML guide](https://anjoman.ai/docs/miners/yaml-config) and [registration](https://anjoman.ai/docs/miners/miner-registration)
 - [Telegraph MCP setup](https://anjoman.ai/docs/using/mcp-server)
 
-The sample manifest needs a reachable HTTPS provider URL before Telegraph registration. The local replay tests the request and response contract against synthetic evidence. Hosted availability, node approval and a mission-related Sepolia MCP request and receipt are pending. The demo outline is in [DEMO.md](DEMO.md) and the event research is in [RECON.md](RECON.md). The entry text and remaining requirements are in [SUBMISSION.md](SUBMISSION.md).
+The public app serves the reconciliation API at `/reconcile` and its Anjoman manifest at `/miner.yaml`. The public release was verified without signing in using the $200 exception and the matched control. Anjoman registration, node approval, and a mission-related Sepolia MCP request and receipt are pending. The demo outline is in [DEMO.md](DEMO.md) and the event research is in [RECON.md](RECON.md). The entry text and remaining requirements are in [SUBMISSION.md](SUBMISSION.md).
+
+## Build for hosting
+
+For Sites, set the registered project ID in `.openai/hosting.json`, run `npm ci`, and run `npm run build:site` to bundle the Worker and site assets into `dist`.
 
 ## Interface assets
 
