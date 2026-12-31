@@ -1,5 +1,7 @@
 # Telegraph Season II Part 2
 
+**December 31 update.** The official Part 2 timeline and overview now list January 10, 2027 at 23:59 UTC (January 11 at 00:59 WAT). The written rules still specify January 1 at 23:59 UTC (January 2 at 00:59 WAT). Plan against the earlier cutoff. The December 23 figures below preserve the original project planning context. [Timeline](https://anjoman.ai/dashboard/hackathon/season-2/part-2/timeline) · [Written rules](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules)
+
 Researched on December 23, 2026. Times below use West Africa Time (WAT) unless labeled otherwise.
 
 | Item | Verified event detail |

@@ -4,6 +4,8 @@ ReceiptBalance reconciles an invoice against the purchase order, goods receipts,
 
 In the included synthetic case, the invoice and posting both show $1,000. The warehouse received 64 cases and a prior invoice allocated 32. The next invoice bills 40 cases at $25 each. The evidence supports 32 of those cases and flags $200 for review. The 32-case control invoice clears.
 
+![ReceiptBalance showing the $200 unsupported amount, the zero ledger difference, and the delivery evidence](docs/receiptbalance-reconciliation.jpg)
+
 ## Run it
 
 Use Node.js 24 or later. The app has no package dependencies.
@@ -30,6 +32,16 @@ The response exposes `reconciled`, `discrepancy` and `explanation`. A reconcilia
 
 The service checks the completeness and arithmetic of the supplied records. Its result relies on the caller to provide a complete and authorized ledger snapshot for the order, including earlier allocations. It uses line tax rounding and one posting per invoice. Multi-PO invoices, credits, fees, currency conversion, and automatic payment execution are outside this release. The public sample IDs are synthetic. Use synthetic or appropriately authorized input in the testnet and in recordings.
 
+## How it works
+
+```mermaid
+flowchart LR
+    S["Invoice, purchase order, receipts and prior allocations"] --> API["ReceiptBalance reconciliation provider"]
+    W["Browser workbench"] --> API
+    API --> R["Supported amount, exceptions and source records"]
+    R --> W
+```
+
 ## Hackathon integration
 
 - [Part 2 rules](https://anjoman.ai/dashboard/hackathon/season-2/part-2/rules) and [Mission 16](https://anjoman.ai/dashboard/hackathon/season-2/part-2/missions/business-commerce)
@@ -37,7 +49,7 @@ The service checks the completeness and arithmetic of the supplied records. Its 
 - [Miner YAML guide](https://anjoman.ai/docs/miners/yaml-config) and [registration](https://anjoman.ai/docs/miners/miner-registration)
 - [Telegraph MCP setup](https://anjoman.ai/docs/using/mcp-server)
 
-The sample manifest needs a reachable HTTPS provider URL before Telegraph registration. The local replay tests the request and response contract against synthetic evidence. Hosted availability, node approval and a mission-related Sepolia MCP request and receipt are pending. The demo outline is in [DEMO.md](DEMO.md) and the event research is in [RECON.md](RECON.md).
+The sample manifest needs a reachable HTTPS provider URL before Telegraph registration. The local replay tests the request and response contract against synthetic evidence. Hosted availability, node approval and a mission-related Sepolia MCP request and receipt are pending. The demo outline is in [DEMO.md](DEMO.md) and the event research is in [RECON.md](RECON.md). The entry text and remaining requirements are in [SUBMISSION.md](SUBMISSION.md).
 
 ## Interface assets
 
